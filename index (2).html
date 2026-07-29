@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Planos Dental & Visão · Flórida</title>
+<meta name="description" content="Planos dental e de visão na Flórida. Atendimento em português e inglês. Faça o quiz e receba as melhores opções." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --teal:#0E7C7B;
+    --teal-deep:#0A5D5C;
+    --mint:#14B8A6;
+    --coral:#FF7A59;
+    --coral-deep:#F0603F;
+    --sun:#FFB347;
+    --ink:#0F2E2E;
+    --ink-soft:#3D5B5B;
+    --bg:#F5FAF9;
+    --card:#FFFFFF;
+    --line:#DCEBEA;
+    --shadow:0 10px 40px -12px rgba(14,124,123,.28);
+    --shadow-sm:0 4px 18px -8px rgba(14,124,123,.25);
+    --r:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 22px}
+  .accent{color:var(--coral-deep)}
+  .tealtx{color:var(--teal)}
+
+  /* ---------- top bar ---------- */
+  header.topbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(245,250,249,.82);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces';font-weight:600;font-size:1.15rem;color:var(--ink)}
+  .brand .mark{
+    width:34px;height:34px;border-radius:10px;flex:none;
+    background:linear-gradient(135deg,var(--teal),var(--mint));
+    display:grid;place-items:center;color:#fff;
+  }
+  .brand .mark svg{width:19px;height:19px}
+  /* language toggle */
+  .langtoggle{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:var(--shadow-sm)}
+  .langtoggle button{
+    border:0;background:transparent;cursor:pointer;font-family:'Inter';font-weight:600;font-size:.82rem;
+    color:var(--ink-soft);padding:6px 13px;border-radius:999px;display:flex;align-items:center;gap:6px;transition:.2s;
+  }
+  .langtoggle button.on{background:var(--teal);color:#fff}
+  .langtoggle .fl{font-size:.95rem;line-height:1}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:56px 0 30px}
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:
+      radial-gradient(120% 90% at 88% -10%, rgba(255,122,89,.16), transparent 55%),
+      radial-gradient(80% 70% at 0% 8%, rgba(20,184,166,.14), transparent 60%);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.78rem;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--teal-deep);background:#DFF3F1;padding:7px 13px;border-radius:999px;margin-bottom:18px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(255,122,89,.2)}
+  .hero h1{font-size:clamp(2.15rem,5vw,3.4rem);margin-bottom:16px}
+  .hero p.sub{font-size:1.1rem;color:var(--ink-soft);max-width:33ch;margin-bottom:26px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn{
+    font-family:'Inter';font-weight:600;font-size:1rem;cursor:pointer;border:0;
+    padding:15px 26px;border-radius:14px;transition:transform .15s,box-shadow .2s,background .2s;
+    display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+  }
+  .btn-primary{background:var(--coral);color:#fff;box-shadow:0 12px 28px -10px rgba(240,96,63,.7)}
+  .btn-primary:hover{background:var(--coral-deep);transform:translateY(-2px)}
+  .btn-ghost{background:#fff;color:var(--teal-deep);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--mint);color:var(--teal)}
+  .btn-wa{background:#25D366;color:#063}
+  .btn-wa:hover{background:#1EBE5B;transform:translateY(-2px)}
+  .trust-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);
+    padding:8px 13px;border-radius:999px;font-size:.83rem;font-weight:500;color:var(--ink-soft);box-shadow:var(--shadow-sm);
+  }
+  .chip svg{width:15px;height:15px;color:var(--teal)}
+
+  /* hero card / smile visual */
+  .hero-card{
+    background:var(--card);border-radius:26px;box-shadow:var(--shadow);padding:26px;position:relative;overflow:hidden;
+  }
+  .hero-card .arc{position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,var(--sun),var(--coral));opacity:.16}
+  .hero-card h3{font-size:1.15rem;margin-bottom:4px}
+  .hero-card .price{font-family:'Fraunces';font-weight:700;font-size:2.6rem;color:var(--teal-deep);line-height:1;margin:14px 0 2px}
+  .hero-card .price small{font-size:1rem;color:var(--ink-soft);font-family:'Inter';font-weight:500}
+  .hero-card ul{list-style:none;margin-top:18px;display:grid;gap:11px}
+  .hero-card li{display:flex;gap:10px;font-size:.92rem;color:var(--ink-soft)}
+  .hero-card li svg{width:19px;height:19px;flex:none;color:var(--mint);margin-top:1px}
+
+  /* ---------- section base ---------- */
+  section{padding:52px 0}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 40px}
+  .sec-head .kicker{font-weight:600;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;color:var(--coral-deep);margin-bottom:10px}
+  .sec-head h2{font-size:clamp(1.7rem,3.6vw,2.4rem);margin-bottom:12px}
+  .sec-head p{color:var(--ink-soft);font-size:1.03rem}
+
+  /* benefits */
+  .ben-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .ben{background:var(--card);border-radius:var(--r);padding:26px;box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+  .ben .ic{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;margin-bottom:16px}
+  .ben.dental .ic{background:#DFF3F1;color:var(--teal)}
+  .ben.vision .ic{background:#FFEDE6;color:var(--coral-deep)}
+  .ben .ic svg{width:26px;height:26px}
+  .ben h3{font-size:1.25rem;margin-bottom:8px}
+  .ben p{color:var(--ink-soft);font-size:.94rem;margin-bottom:14px}
+  .ben ul{list-style:none;display:grid;gap:8px}
+  .ben li{display:flex;gap:9px;font-size:.9rem;color:var(--ink-soft)}
+  .ben li svg{width:17px;height:17px;flex:none;color:var(--mint);margin-top:2px}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .step{position:relative;background:var(--card);border-radius:var(--r);padding:26px 22px;box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+  .step .n{font-family:'Fraunces';font-weight:700;font-size:2.4rem;color:var(--mint);opacity:.5;line-height:1}
+  .step h3{font-size:1.12rem;margin:8px 0 6px}
+  .step p{color:var(--ink-soft);font-size:.9rem}
+
+  /* ---------- quiz ---------- */
+  #quiz{background:linear-gradient(180deg,#EAF6F5,#F5FAF9)}
+  .quiz-card{
+    background:var(--card);border-radius:26px;box-shadow:var(--shadow);max-width:720px;margin:0 auto;
+    padding:34px;border:1px solid var(--line);position:relative;overflow:hidden;
+  }
+  .quiz-progress{height:7px;background:#E4F0EF;border-radius:999px;overflow:hidden;margin-bottom:26px}
+  .quiz-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--teal));border-radius:999px;transition:width .4s ease}
+  .q-count{font-size:.8rem;font-weight:600;color:var(--teal);letter-spacing:.03em;text-transform:uppercase;margin-bottom:10px}
+  .q-text{font-family:'Fraunces';font-weight:600;font-size:1.5rem;margin-bottom:22px;line-height:1.15}
+  .opts{display:grid;gap:11px}
+  .opt{
+    display:flex;align-items:center;gap:13px;padding:16px 18px;border:1.5px solid var(--line);border-radius:14px;
+    cursor:pointer;transition:.18s;background:#fff;font-size:1rem;font-weight:500;color:var(--ink);text-align:left;font-family:'Inter';
+  }
+  .opt:hover{border-color:var(--mint);background:#F3FCFB;transform:translateX(3px)}
+  .opt .box{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);flex:none;display:grid;place-items:center;transition:.18s}
+  .opt:hover .box{border-color:var(--mint)}
+  .opt .emoji{font-size:1.2rem;line-height:1}
+  .quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:24px}
+  .backlink{background:none;border:0;color:var(--ink-soft);font-family:'Inter';font-weight:500;cursor:pointer;font-size:.9rem;display:flex;align-items:center;gap:6px}
+  .backlink:hover{color:var(--teal)}
+  .backlink[hidden]{visibility:hidden}
+
+  /* result */
+  .result{text-align:center;display:none}
+  .result.show{display:block;animation:pop .5s ease}
+  @keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+  .result .badge{
+    width:76px;height:76px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--mint),var(--teal));color:#fff;box-shadow:0 14px 30px -10px rgba(14,124,123,.6);
+  }
+  .result .badge svg{width:38px;height:38px}
+  .result h3{font-size:1.7rem;margin-bottom:10px}
+  .result p.lead{color:var(--ink-soft);font-size:1.02rem;max-width:44ch;margin:0 auto 26px}
+  /* EN form */
+  .lead-form{display:grid;gap:13px;max-width:420px;margin:0 auto;text-align:left}
+  .lead-form label{font-size:.82rem;font-weight:600;color:var(--ink-soft);margin-bottom:-6px}
+  .lead-form input{
+    font-family:'Inter';font-size:1rem;padding:14px 15px;border:1.5px solid var(--line);border-radius:12px;transition:.18s;color:var(--ink);
+  }
+  .lead-form input:focus{outline:0;border-color:var(--mint);box-shadow:0 0 0 4px rgba(20,184,166,.14)}
+  .form-note{font-size:.8rem;color:var(--ink-soft);margin-top:4px;display:flex;gap:7px;align-items:flex-start;justify-content:center;text-align:center}
+  .form-note svg{width:15px;height:15px;color:var(--teal);flex:none;margin-top:2px}
+  .wa-block{max-width:420px;margin:0 auto}
+  .wa-block .btn{width:100%;justify-content:center;font-size:1.05rem;padding:17px}
+
+  /* social proof */
+  .proof-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:stretch}
+  .quotes{display:grid;gap:16px}
+  .quote{background:var(--card);border-radius:var(--r);padding:22px;box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+  .quote p{font-size:.96rem;color:var(--ink);margin-bottom:12px;font-style:italic}
+  .quote .who{display:flex;align-items:center;gap:11px}
+  .quote .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--sun),var(--coral));color:#fff;display:grid;place-items:center;font-weight:700;font-family:'Fraunces';flex:none}
+  .quote .who b{font-size:.9rem}
+  .quote .who span{font-size:.8rem;color:var(--ink-soft);display:block}
+  .agent-card{background:linear-gradient(160deg,var(--teal),var(--teal-deep));color:#fff;border-radius:var(--r);padding:28px;display:flex;flex-direction:column;justify-content:center}
+  .agent-card .stars{color:var(--sun);font-size:1.1rem;margin-bottom:12px;letter-spacing:2px}
+  .agent-card h3{color:#fff;font-size:1.35rem;margin-bottom:10px}
+  .agent-card p{color:rgba(255,255,255,.85);font-size:.94rem;margin-bottom:16px}
+  .agent-card .lic{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);padding:8px 13px;border-radius:999px;font-size:.82rem;font-weight:600;align-self:flex-start}
+  .agent-card .lic svg{width:15px;height:15px}
+
+  /* final cta band */
+  .band{background:linear-gradient(120deg,var(--coral),var(--coral-deep));border-radius:26px;padding:44px;text-align:center;color:#fff;box-shadow:0 20px 50px -18px rgba(240,96,63,.6)}
+  .band h2{color:#fff;font-size:clamp(1.6rem,3.4vw,2.3rem);margin-bottom:12px}
+  .band p{color:rgba(255,255,255,.92);max-width:46ch;margin:0 auto 24px;font-size:1.03rem}
+  .band .btn-primary{background:#fff;color:var(--coral-deep)}
+  .band .btn-primary:hover{background:#FFF3EF}
+
+  /* footer */
+  footer{padding:40px 0 30px;border-top:1px solid var(--line);margin-top:20px}
+  footer .wrap{display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center}
+  .disclaimer{font-size:.76rem;color:var(--ink-soft);max-width:70ch;line-height:1.6;opacity:.85}
+  .foot-brand{display:flex;align-items:center;gap:9px;font-family:'Fraunces';font-weight:600;color:var(--ink)}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:28px}
+    .hero p.sub{max-width:none}
+    .ben-grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .proof-grid{grid-template-columns:1fr}
+    .hero{padding:34px 0 10px}
+    section{padding:40px 0}
+    .quiz-card{padding:24px}
+    .band{padding:32px 22px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+  :focus-visible{outline:3px solid var(--mint);outline-offset:2px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5C10 3 6 3 5 6c-1 3 1 8 2 11 .5 1.5 2 1.5 2.3-.2.3-1.8.4-3.3 2.7-3.3s2.4 1.5 2.7 3.3c.3 1.7 1.8 1.7 2.3.2 1-3 3-8 2-11-1-3-5-3-7-.5Z"/></svg>
+      </span>
+      <span>Sorriso<span class="tealtx">FL</span></span>
+    </div>
+    <div class="langtoggle" role="group" aria-label="Language / Idioma">
+      <button id="btn-pt" onclick="setLang('pt')" class="on"><span class="fl">🇧🇷</span> PT</button>
+      <button id="btn-en" onclick="setLang('en')"><span class="fl">🇺🇸</span> EN</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span><span data-i18n="hero.eyebrow"></span></span>
+      <h1 data-i18n="hero.title"></h1>
+      <p class="sub" data-i18n="hero.sub"></p>
+      <div class="cta-row">
+        <a href="#quiz" class="btn btn-primary" onclick="track('ViewContent')">
+          <span data-i18n="hero.cta"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg><span data-i18n="hero.chipFree"></span></span>
+      </div>
+      <div class="trust-chips">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><span data-i18n="hero.t1"></span></span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 10h8M8 14h5"/><rect x="3" y="4" width="18" height="16" rx="3"/></svg><span data-i18n="hero.t2"></span></span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 6.9H22l-6 4.4 2.3 7-6.3-4.6L5.7 20l2.3-7-6-4.4h7.6z"/></svg><span data-i18n="hero.t3"></span></span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="arc" aria-hidden="true"></div>
+      <h3 data-i18n="card.title"></h3>
+      <div class="price"><span data-i18n="card.price"></span><small data-i18n="card.per"></small></div>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="card.l1"></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="card.l2"></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="card.l3"></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="card.l4"></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BENEFITS ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker" data-i18n="ben.kicker"></div>
+      <h2 data-i18n="ben.title"></h2>
+      <p data-i18n="ben.sub"></p>
+    </div>
+    <div class="ben-grid">
+      <div class="ben dental">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5C10 3 6 3 5 6c-1 3 1 8 2 11 .5 1.5 2 1.5 2.3-.2.3-1.8.4-3.3 2.7-3.3s2.4 1.5 2.7 3.3c.3 1.7 1.8 1.7 2.3.2 1-3 3-8 2-11-1-3-5-3-7-.5Z"/></svg></div>
+        <h3 data-i18n="ben.dTitle"></h3>
+        <p data-i18n="ben.dSub"></p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="ben.d1"></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="ben.d2"></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="ben.d3"></span></li>
+        </ul>
+      </div>
+      <div class="ben vision">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3 data-i18n="ben.vTitle"></h3>
+        <p data-i18n="ben.vSub"></p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="ben.v1"></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="ben.v2"></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="ben.v3"></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEPS ============ -->
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker" data-i18n="how.kicker"></div>
+      <h2 data-i18n="how.title"></h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3 data-i18n="how.s1t"></h3><p data-i18n="how.s1p"></p></div>
+      <div class="step"><div class="n">2</div><h3 data-i18n="how.s2t"></h3><p data-i18n="how.s2p"></p></div>
+      <div class="step"><div class="n">3</div><h3 data-i18n="how.s3t"></h3><p data-i18n="how.s3p"></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="quiz">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker" data-i18n="quiz.kicker"></div>
+      <h2 data-i18n="quiz.title"></h2>
+      <p data-i18n="quiz.sub"></p>
+    </div>
+    <div class="quiz-card">
+      <div class="quiz-progress"><i id="bar"></i></div>
+
+      <div id="q-stage">
+        <div class="q-count" id="qcount"></div>
+        <div class="q-text" id="qtext"></div>
+        <div class="opts" id="qopts"></div>
+        <div class="quiz-nav">
+          <button class="backlink" id="backbtn" onclick="prevQ()" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            <span data-i18n="quiz.back"></span>
+          </button>
+          <span></span>
+        </div>
+      </div>
+
+      <!-- RESULT -->
+      <div class="result" id="result">
+        <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <h3 data-i18n="res.title"></h3>
+        <p class="lead" id="res-lead"></p>
+
+        <!-- PT: WhatsApp -->
+        <div class="wa-block" id="wa-block">
+          <a href="#" id="wa-link" class="btn btn-wa" onclick="track('Contact')">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.6.2-.2.3-.7 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.6-1.5-.9-2-.2-.5-.4-.4-.6-.5h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.5-.3Zm-5.4 7.4c-1.7 0-3.4-.5-4.9-1.3l-.3-.2-3.6.9.9-3.5-.2-.4a9.6 9.6 0 1 1 8.1 4.5Zm5.7-15.4a11.6 11.6 0 0 0-18.2 14L1 24l5.3-1.4a11.6 11.6 0 0 0 5.5 1.4h.1a11.6 11.6 0 0 0 8.2-19.8Z"/></svg>
+            <span data-i18n="res.wa"></span>
+          </a>
+          <div class="form-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n="res.waNote"></span></div>
+        </div>
+
+        <!-- EN: Form + schedule -->
+        <div class="lead-form" id="en-block" style="display:none">
+          <div><label data-i18n="res.fName"></label><input id="f-name" type="text" autocomplete="name" /></div>
+          <div><label data-i18n="res.fEmail"></label><input id="f-email" type="email" autocomplete="email" /></div>
+          <div><label data-i18n="res.fPhone"></label><input id="f-phone" type="tel" autocomplete="tel" /></div>
+          <button class="btn btn-primary" style="justify-content:center;margin-top:6px" onclick="submitEN()">
+            <span data-i18n="res.fSubmit"></span>
+          </button>
+          <div class="form-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n="res.fNote"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOCIAL PROOF ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker" data-i18n="proof.kicker"></div>
+      <h2 data-i18n="proof.title"></h2>
+    </div>
+    <div class="proof-grid">
+      <div class="quotes">
+        <div class="quote">
+          <p id="qt1"></p>
+          <div class="who"><div class="av">M</div><div><b>Marina R.</b><span data-i18n="proof.p1loc"></span></div></div>
+        </div>
+        <div class="quote">
+          <p id="qt2"></p>
+          <div class="who"><div class="av">J</div><div><b>James T.</b><span data-i18n="proof.p2loc"></span></div></div>
+        </div>
+      </div>
+      <div class="agent-card">
+        <div class="stars">★★★★★</div>
+        <h3 data-i18n="proof.agentTitle"></h3>
+        <p data-i18n="proof.agentSub"></p>
+        <span class="lic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><span data-i18n="proof.agentLic"></span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL BAND ============ -->
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="band">
+      <h2 data-i18n="band.title"></h2>
+      <p data-i18n="band.sub"></p>
+      <a href="#quiz" class="btn btn-primary"><span data-i18n="band.cta"></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-brand">
+      <span class="mark" aria-hidden="true" style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--teal),var(--mint));display:grid;place-items:center;color:#fff">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5C10 3 6 3 5 6c-1 3 1 8 2 11 .5 1.5 2 1.5 2.3-.2.3-1.8.4-3.3 2.7-3.3s2.4 1.5 2.7 3.3c.3 1.7 1.8 1.7 2.3.2 1-3 3-8 2-11-1-3-5-3-7-.5Z"/></svg>
+      </span>
+      Sorriso<span class="tealtx">FL</span>
+    </div>
+    <p class="disclaimer" data-i18n="foot.disc"></p>
+    <p class="disclaimer" style="opacity:.6" data-i18n="foot.copy"></p>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   CONFIG — troque estes valores antes de publicar
+   ===================================================================== */
+const CONFIG = {
+  WHATSAPP: "5500000000000",          // número da Fernanda com DDI (ex: 1 + área p/ EUA)
+  PIXEL_ID: "SEU_PIXEL_ID",           // ID do Meta Pixel da conta da Fernanda
+  CALENDLY: "https://calendly.com/fernanda/consulta", // link de agendamento (funil EN)
+  SUPABASE_URL: "",                   // ex: https://xxxx.supabase.co
+  SUPABASE_KEY: "",                   // anon public key
+};
+
+/* =====================================================================
+   META PIXEL (stub) — descomente e cole o snippet real quando publicar
+   ===================================================================== */
+/*
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', CONFIG.PIXEL_ID);
+fbq('track', 'PageView');
+*/
+function track(event, params){
+  // dispara pro Pixel se estiver carregado; senão só loga (útil em teste)
+  if(window.fbq){ fbq('track', event, params||{}); }
+  else { console.log('[pixel]', event, params||{}); }
+}
+
+/* =====================================================================
+   TRADUÇÕES
+   ===================================================================== */
+const I18N = {
+  pt:{
+    "hero.eyebrow":"Flórida · Atendimento em português",
+    "hero.title":"Plano dental e de visão, sem complicação.",
+    "hero.sub":"Feito para brasileiros na Flórida. Responda 6 perguntas rápidas e receba as melhores opções — falando com alguém que entende a sua situação.",
+    "hero.cta":"Fazer o quiz gratuito",
+    "hero.chipFree":"Leva 1 minuto",
+    "hero.t1":"Agente licenciada na Flórida",
+    "hero.t2":"Tudo em português",
+    "hero.t3":"Planos para toda a família",
+    "card.title":"Cobertura a partir de",
+    "card.price":"$29",
+    "card.per":"/mês",
+    "card.l1":"Limpeza e consultas preventivas",
+    "card.l2":"Descontos em tratamentos e ortodontia",
+    "card.l3":"Exames de vista e desconto em óculos",
+    "card.l4":"Sem carência longa para começar",
+    "ben.kicker":"O que está incluído",
+    "ben.title":"Dois cuidados essenciais, num plano só",
+    "ben.sub":"Saúde bucal e visão são as despesas que mais pegam a família de surpresa nos EUA. A gente resolve as duas.",
+    "ben.dTitle":"Plano Dental",
+    "ben.dSub":"Do preventivo ao tratamento, com rede de dentistas na sua região.",
+    "ben.d1":"Limpezas e check-ups sem custo extra",
+    "ben.d2":"Canal, extração e coroa com desconto",
+    "ben.d3":"Opções com ortodontia (aparelho)",
+    "ben.vTitle":"Plano de Visão",
+    "ben.vSub":"Enxergar bem sem gastar uma fortuna em óculos e lentes.",
+    "ben.v1":"Exame de vista anual coberto",
+    "ben.v2":"Desconto em armações e lentes",
+    "ben.v3":"Cobertura para lentes de contato",
+    "how.kicker":"Como funciona",
+    "how.title":"Do quiz ao seu plano em 3 passos",
+    "how.s1t":"Responda o quiz",
+    "how.s1p":"6 perguntas rápidas sobre o que você precisa e para quem é o plano.",
+    "how.s2t":"Receba as opções",
+    "how.s2p":"A gente separa os planos que fazem sentido para o seu perfil e orçamento.",
+    "how.s3t":"Fale no WhatsApp",
+    "how.s3p":"Você conversa direto com a Fernanda, tira dúvidas e fecha com tranquilidade.",
+    "quiz.kicker":"Quiz de qualificação",
+    "quiz.title":"Vamos achar o plano certo para você",
+    "quiz.sub":"Suas respostas ajudam a montar a melhor recomendação. Nada de spam.",
+    "quiz.back":"Voltar",
+    "res.title":"Prontinho! Encontramos opções para você 🎉",
+    "res.wa":"Falar com a Fernanda no WhatsApp",
+    "res.waNote":"Suas respostas vão junto na mensagem. Seus dados ficam seguros.",
+    "res.lead":"",
+    "res.fName":"Nome",
+    "res.fEmail":"E-mail",
+    "res.fPhone":"Telefone",
+    "res.fSubmit":"Quero minha cotação",
+    "res.fNote":"Seus dados ficam seguros e não são compartilhados.",
+    "proof.kicker":"Quem já cuidou do sorriso",
+    "proof.title":"Famílias que já estão cobertas",
+    "proof.p1loc":"Orlando, FL",
+    "proof.p2loc":"Miami, FL",
+    "proof.agentTitle":"Atendimento humano, de verdade",
+    "proof.agentSub":"Nada de call center. Você fala com uma agente licenciada que explica cada detalhe no seu idioma.",
+    "proof.agentLic":"Agente licenciada · Flórida",
+    "band.title":"Seu sorriso e sua visão não podem esperar",
+    "band.sub":"Leva 1 minuto para descobrir quanto você economiza. Sem compromisso.",
+    "band.cta":"Começar o quiz agora",
+    "foot.disc":"SorrisoFL conecta você a planos dental e de visão por meio de agente de seguros licenciado no estado da Flórida. Este site não é um contrato de seguro e não garante aprovação, cobertura ou preço específico. Valores citados são ilustrativos e variam conforme o plano, idade e localização. Consulte os termos completos do plano antes de contratar.",
+    "foot.copy":"© 2026 SorrisoFL · Todos os direitos reservados.",
+    "quote1":"Cheguei há 2 anos e não sabia como funcionava seguro aqui. Ela explicou tudo em português e resolveu numa tarde.",
+    "quote2":"Straightforward and honest. Got dental and vision for my whole family under budget."
+  },
+  en:{
+    "hero.eyebrow":"Florida · Dental & Vision made simple",
+    "hero.title":"Dental & vision coverage, without the headache.",
+    "hero.sub":"Answer 6 quick questions and get plan options matched to you — with a licensed agent who walks you through every detail.",
+    "hero.cta":"Take the free quiz",
+    "hero.chipFree":"Takes 1 minute",
+    "hero.t1":"Florida-licensed agent",
+    "hero.t2":"No pushy call centers",
+    "hero.t3":"Plans for the whole family",
+    "card.title":"Coverage starting at",
+    "card.price":"$29",
+    "card.per":"/mo",
+    "card.l1":"Preventive cleanings & checkups",
+    "card.l2":"Savings on major dental work & braces",
+    "card.l3":"Eye exams & eyewear discounts",
+    "card.l4":"Start with little to no waiting period",
+    "ben.kicker":"What's included",
+    "ben.title":"Two essentials, one simple plan",
+    "ben.sub":"Dental and vision are the costs that catch families off guard. We cover both in one place.",
+    "ben.dTitle":"Dental Plan",
+    "ben.dSub":"From preventive care to major work, with a dentist network near you.",
+    "ben.d1":"Cleanings & checkups at no extra cost",
+    "ben.d2":"Discounts on root canals, crowns & more",
+    "ben.d3":"Orthodontics (braces) options available",
+    "ben.vTitle":"Vision Plan",
+    "ben.vSub":"See clearly without overpaying for glasses and lenses.",
+    "ben.v1":"Annual eye exam covered",
+    "ben.v2":"Discounts on frames & lenses",
+    "ben.v3":"Contact lens coverage included",
+    "how.kicker":"How it works",
+    "how.title":"From quiz to plan in 3 steps",
+    "how.s1t":"Take the quiz",
+    "how.s1p":"6 quick questions about what you need and who the plan is for.",
+    "how.s2t":"Get your options",
+    "how.s2p":"We match the plans that fit your profile and your budget.",
+    "how.s3t":"Book a free call",
+    "how.s3p":"Talk with a licensed agent, ask questions, and enroll with confidence.",
+    "quiz.kicker":"Qualification quiz",
+    "quiz.title":"Let's find the right plan for you",
+    "quiz.sub":"Your answers help us build the best recommendation. No spam, ever.",
+    "quiz.back":"Back",
+    "res.title":"All set! We found options for you 🎉",
+    "res.wa":"Chat on WhatsApp",
+    "res.waNote":"Your answers come with the message. Your data stays private.",
+    "res.lead":"",
+    "res.fName":"Full name",
+    "res.fEmail":"Email",
+    "res.fPhone":"Phone",
+    "res.fSubmit":"Get my free quote",
+    "res.fNote":"Your info stays private and is never shared.",
+    "proof.kicker":"Real families, real coverage",
+    "proof.title":"Families already covered",
+    "proof.p1loc":"Orlando, FL",
+    "proof.p2loc":"Miami, FL",
+    "proof.agentTitle":"Talk to a real person",
+    "proof.agentSub":"No call center runaround. You work with a licensed agent who explains every detail in plain terms.",
+    "proof.agentLic":"Licensed agent · Florida",
+    "band.title":"Your smile and vision can't wait",
+    "band.sub":"It takes 1 minute to see how much you could save. No obligation.",
+    "band.cta":"Start the quiz now",
+    "foot.disc":"SorrisoFL connects you with dental and vision plans through a licensed insurance agent in the state of Florida. This site is not an insurance contract and does not guarantee approval, coverage, or any specific price. Figures shown are illustrative and vary by plan, age, and location. Review full plan terms before enrolling.",
+    "foot.copy":"© 2026 SorrisoFL · All rights reserved.",
+    "quote1":"I moved here 2 years ago with no idea how insurance worked. She explained everything and sorted it in one afternoon.",
+    "quote2":"Straightforward and honest. Got dental and vision for my whole family under budget."
+  }
+};
+
+/* =====================================================================
+   QUIZ — perguntas, opções e pontuação (lead scoring)
+   Cada opção tem pontos (p). Score alto = lead quente.
+   ===================================================================== */
+const QUIZ = {
+  pt:[
+    {q:"Você já tem algum plano dental ou de visão hoje?",
+     o:[["🚫","Não tenho nenhum",3],["🦷","Só dental",2],["👓","Só visão",2],["✅","Tenho, mas quero trocar",1]]},
+    {q:"O plano seria para quem?",
+     o:[["🙋","Só para mim",1],["💑","Para o casal",2],["👨‍👩‍👧","Para a família",3],["👵","Para meus pais/idosos",2]]},
+    {q:"Qual a sua maior prioridade agora?",
+     o:[["🪥","Limpeza e prevenção",1],["🦷","Tratamento pendente (dor, canal)",3],["😬","Ortodontia (aparelho)",2],["👓","Óculos ou lentes",2]]},
+    {q:"Quanto pretende investir por mês?",
+     o:[["💵","Até $30",1],["💰","$30 a $60",2],["💳","$60 a $100",3],["🤔","Ainda não sei",1]]},
+    {q:"Para quando você precisa resolver isso?",
+     o:[["🔥","O quanto antes",3],["📅","Nas próximas semanas",2],["🗓️","Sem pressa, pesquisando",1]]},
+    {q:"Em qual cidade da Flórida você mora?",
+     o:[["🌴","Orlando / região",1],["🏖️","Miami / região",1],["🌆","Outra cidade da Flórida",1],["📍","Ainda vou me mudar",1]]}
+  ],
+  en:[
+    {q:"Do you currently have dental or vision coverage?",
+     o:[["🚫","No coverage at all",3],["🦷","Dental only",2],["👓","Vision only",2],["✅","I have it, but want to switch",1]]},
+    {q:"Who is the plan for?",
+     o:[["🙋","Just me",1],["💑","Me and my partner",2],["👨‍👩‍👧","My whole family",3],["👵","My parents / seniors",2]]},
+    {q:"What's your top priority right now?",
+     o:[["🪥","Cleanings & prevention",1],["🦷","Pending treatment (pain, root canal)",3],["😬","Orthodontics (braces)",2],["👓","Glasses or contacts",2]]},
+    {q:"How much would you invest per month?",
+     o:[["💵","Up to $30",1],["💰","$30 to $60",2],["💳","$60 to $100",3],["🤔","Not sure yet",1]]},
+    {q:"How soon do you need this sorted?",
+     o:[["🔥","As soon as possible",3],["📅","In the next few weeks",2],["🗓️","No rush, just looking",1]]},
+    {q:"Which part of Florida are you in?",
+     o:[["🌴","Orlando area",1],["🏖️","Miami area",1],["🌆","Another Florida city",1],["📍","Moving there soon",1]]}
+  ]
+};
+
+/* =====================================================================
+   ESTADO + LÓGICA
+   ===================================================================== */
+let lang = "pt";
+let step = 0;
+let answers = [];       // {label, points}
+let started = false;
+
+function t(key){ return (I18N[lang] && I18N[lang][key]) || ""; }
+
+function applyStaticI18n(){
+  document.documentElement.lang = (lang==="pt") ? "pt-BR" : "en";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const k = el.getAttribute("data-i18n");
+    const v = t(k);
+    if(v) el.textContent = v;
+  });
+  document.getElementById("qt1").textContent = t("quote1");
+  document.getElementById("qt2").textContent = t("quote2");
+  document.getElementById("btn-pt").classList.toggle("on", lang==="pt");
+  document.getElementById("btn-en").classList.toggle("on", lang==="en");
+}
+
+function setLang(l){
+  if(l===lang) return;
+  lang = l;
+  applyStaticI18n();
+  // se o quiz foi respondido, re-renderiza o resultado no novo idioma
+  if(document.getElementById("result").classList.contains("show")){
+    showResult();
+  } else {
+    renderQ();
+  }
+}
+
+function renderQ(){
+  const list = QUIZ[lang];
+  const item = list[step];
+  document.getElementById("result").classList.remove("show");
+  document.getElementById("q-stage").style.display = "block";
+
+  document.getElementById("qcount").textContent =
+    (lang==="pt" ? "Pergunta " : "Question ") + (step+1) + (lang==="pt" ? " de " : " of ") + list.length;
+  document.getElementById("qtext").textContent = item.q;
+
+  const opts = document.getElementById("qopts");
+  opts.innerHTML = "";
+  item.o.forEach((opt,i)=>{
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = '<span class="emoji">'+opt[0]+'</span><span>'+opt[1]+'</span>';
+    b.onclick = ()=>choose(opt[1], opt[2]);
+    opts.appendChild(b);
+  });
+
+  document.getElementById("backbtn").hidden = (step===0);
+  const pct = (step/list.length)*100;
+  document.getElementById("bar").style.width = pct + "%";
+}
+
+function choose(label, points){
+  answers[step] = {label, points};
+  if(!started){ started=true; track('InitiateCheckout'); /* QuizStart */ }
+  track('AddToCart', {step:step+1}); // QuizStep (evento custom equivalente)
+
+  if(step < QUIZ[lang].length - 1){
+    step++;
+    renderQ();
+    document.querySelector('.quiz-card').scrollIntoView({behavior:'smooth',block:'center'});
+  } else {
+    document.getElementById("bar").style.width = "100%";
+    showResult();
+  }
+}
+
+function prevQ(){
+  if(step>0){ step--; renderQ(); }
+}
+
+function scoreTier(){
+  const total = answers.reduce((s,a)=> s + (a?a.points:0), 0);
+  // faixa: 6 perguntas, máx ~16 pts
+  if(total >= 12) return "hot";
+  if(total >= 8)  return "warm";
+  return "cold";
+}
+
+function leadMessage(tier){
+  const msgs = {
+    pt:{
+      hot:"Pelo seu perfil, dá para começar rápido e com boa economia. Vamos falar agora?",
+      warm:"Temos ótimas opções para o seu caso. Bora ver os valores juntos?",
+      cold:"Já temos por onde começar. Me chama que eu te mostro as opções sem compromisso."
+    },
+    en:{
+      hot:"Based on your answers, you can get covered fast and save right away. Let's talk?",
+      warm:"We've got strong options for your situation. Let's look at the numbers together.",
+      cold:"We have a great starting point for you. Reach out and I'll walk you through it, no pressure."
+    }
+  };
+  return msgs[lang][tier];
+}
+
+function showResult(){
+  const tier = scoreTier();
+  document.getElementById("q-stage").style.display = "none";
+  const res = document.getElementById("result");
+  res.classList.add("show");
+  document.getElementById("res-lead").textContent = leadMessage(tier);
+
+  const waBlock = document.getElementById("wa-block");
+  const enBlock = document.getElementById("en-block");
+
+  if(lang==="pt"){
+    waBlock.style.display = "block";
+    enBlock.style.display = "none";
+    document.getElementById("wa-link").href = buildWhatsApp(tier);
+  } else {
+    waBlock.style.display = "none";
+    enBlock.style.display = "grid";
+  }
+
+  track('Lead', {tier:tier, lang:lang}); // conversão principal
+  saveLead(tier, null);
+  res.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* monta a mensagem do WhatsApp com as respostas do quiz (funil PT) */
+function buildWhatsApp(tier){
+  const q = QUIZ[lang];
+  let lines = ["Olá! Fiz o quiz e quero saber mais sobre os planos 🙂",""];
+  answers.forEach((a,i)=>{ if(a) lines.push("• "+q[i].q+" → "+a.label); });
+  lines.push("", "(perfil: "+tier+")");
+  const txt = encodeURIComponent(lines.join("\n"));
+  return "https://wa.me/"+CONFIG.WHATSAPP+"?text="+txt;
+}
+
+/* funil EN — envia lead e leva ao agendamento */
+function submitEN(){
+  const name = document.getElementById("f-name").value.trim();
+  const email = document.getElementById("f-email").value.trim();
+  const phone = document.getElementById("f-phone").value.trim();
+  if(!name || !email || !phone){
+    alert(lang==="pt" ? "Preencha nome, e-mail e telefone." : "Please fill in name, email and phone.");
+    return;
+  }
+  const tier = scoreTier();
+  track('Lead', {tier:tier, lang:lang, stage:'form'});
+  saveLead(tier, {name, email, phone});
+  // redireciona para o agendamento (Calendly)
+  window.location.href = CONFIG.CALENDLY;
+}
+
+/* grava o lead no Supabase (stub — plugue sua tabela) */
+async function saveLead(tier, contact){
+  const payload = {
+    lang, tier,
+    answers: answers.map((a,i)=> a ? {q:QUIZ[lang][i].q, a:a.label, p:a.points} : null),
+    contact: contact || null,
+    utm: Object.fromEntries(new URLSearchParams(location.search)),
+    created_at: new Date().toISOString()
+  };
+  if(!CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_KEY){
+    console.log("[lead] (Supabase não configurado)", payload);
+    return;
+  }
+  try{
+    await fetch(CONFIG.SUPABASE_URL + "/rest/v1/leads", {
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "apikey":CONFIG.SUPABASE_KEY,
+        "Authorization":"Bearer "+CONFIG.SUPABASE_KEY,
+        "Prefer":"return=minimal"
+      },
+      body: JSON.stringify(payload)
+    });
+  }catch(e){ console.warn("Supabase error", e); }
+}
+
+/* =====================================================================
+   INIT — detecta idioma do navegador e monta a página
+   ===================================================================== */
+(function init(){
+  const nav = (navigator.language||"pt").toLowerCase();
+  lang = nav.startsWith("pt") ? "pt" : (nav.startsWith("en") ? "en" : "pt");
+  applyStaticI18n();
+  renderQ();
+  track('PageView');
+})();
+</script>
+</body>
+</html>
